@@ -129,7 +129,8 @@ function DynoInputs.read(vehicle)
         gears = GetVehicleHandlingInt(vehicle, "CHandlingData", "nInitialDriveGears"),
         drive = drive,
         engineModifier = engineLevel >= 0 and GetVehicleModModifierValue(vehicle, 11, engineLevel) or 0,
-        turbo = IsToggleModOn(vehicle, 18),
+        -- The native gives 1 for on, and the server takes only true
+        turbo = IsToggleModOn(vehicle, 18) and true or false,
         cheat = GetVehicleCheatPowerIncrease(vehicle),
         extra = extra,
         wheelRadius = axles and (drive == "RWD" and axles.rearRadius or axles.frontRadius) or 0.33,
