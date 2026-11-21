@@ -94,6 +94,9 @@ return {
     ["nui:engineSpeed"] = "Motordrehzahl",
     ["nui:maxPower"] = "Max. Leistung",
     ["nui:maxTorque"] = "Max. Drehmoment",
+    ["nui:stock"] = "Serie",
+    ["nui:fullBuild"] = "Vollausbau",
+    ["nui:ofFullBuild"] = "Vom Vollausbau",
     ["nui:footnote"] = "Radwerte an den Rollen gemessen. Motorwert mit %s Antriebsverlust geschätzt.",
 
     ["sheet:line"] = "%s %s und %s %s am Rad, %s %s am Motor, %s",

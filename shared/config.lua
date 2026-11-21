@@ -36,6 +36,10 @@ Config.Settings = {
         -- Share of the engine's power lost before it reaches the rollers, by the wheels that drive, and by vehicle
         -- class over that: a motorcycle's chain loses less than a car's gearbox, shafts and differential
         drivetrainLoss = {FWD = 0.12, RWD = 0.15, AWD = 0.20, classes = {[8] = 0.10}},
+        -- Two lines on the graph at what the model makes stock and fully built, with its best engine upgrade and a
+        -- turbo from a customs shop, and the share of the full build the car makes. Turn it off when your server
+        -- upgrades engines another way than the game's engine mod, so a full build would mean nothing there
+        buildMarks = true,
         -- Engine speeds the pull runs between. Redlines by vehicle class, and by display name to override those
         rpm = {
             idle = 850,

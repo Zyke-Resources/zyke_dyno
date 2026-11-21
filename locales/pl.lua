@@ -94,6 +94,9 @@ return {
     ["nui:engineSpeed"] = "Obroty silnika",
     ["nui:maxPower"] = "Maks. moc",
     ["nui:maxTorque"] = "Maks. moment",
+    ["nui:stock"] = "Fabryczny",
+    ["nui:fullBuild"] = "Pełny tuning",
+    ["nui:ofFullBuild"] = "Z pełnego tuningu",
     ["nui:footnote"] = "Wartości na kołach zmierzone na rolkach. Wartość silnika oszacowana przy %s strat napędu.",
 
     ["sheet:line"] = "%s %s i %s %s na kołach, %s %s na silniku, %s",

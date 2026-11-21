@@ -19,7 +19,7 @@ local phases = {ready = true, pull = true, limiter = true, coast = true}
 local sampledAt = {}
 
 -- Highest values a client may send
-local inputLimits = {force = 2.0, mass = 30000.0, topSpeed = 500.0, gears = 10, engineModifier = 2000.0, cheat = 10.0, extra = 10.0, wheelRadius = 2.0, frontRadius = 2.0, wheelbase = 8.0}
+local inputLimits = {force = 2.0, mass = 30000.0, topSpeed = 500.0, gears = 10, engineModifier = 2000.0, cheat = 10.0, extra = 10.0, stockForce = 2.0, stockMass = 30000.0, stockTopSpeed = 500.0, topEngineModifier = 2000.0, wheelRadius = 2.0, frontRadius = 2.0, wheelbase = 8.0}
 
 ---@type table<integer, ZykeDyno>
 local dynos = {}
@@ -106,7 +106,7 @@ local function readInputs(payload)
     if (type(payload) ~= "table" or type(payload.model) ~= "string") then return nil end
     if (payload.drive ~= "FWD" and payload.drive ~= "RWD" and payload.drive ~= "AWD") then return nil end
 
-    local inputs = {model = payload.model:sub(1, 32), drive = payload.drive, turbo = payload.turbo == true, class = math.floor(tonumber(payload.class) or -1)}
+    local inputs = {model = payload.model:sub(1, 32), drive = payload.drive, turbo = payload.turbo == true, turboFits = payload.turboFits == true, class = math.floor(tonumber(payload.class) or -1)}
 
     for field, limit in pairs(inputLimits) do
         local value = tonumber(payload[field])
@@ -117,7 +117,22 @@ local function readInputs(payload)
 
     if (inputs.gears < 1 or inputs.wheelRadius < 0.1 or inputs.frontRadius < 0.1) then return nil end
 
+    -- What the car has fitted is within what the model can take
+    inputs.topEngineModifier = math.max(inputs.topEngineModifier, inputs.engineModifier)
+    inputs.turboFits = inputs.turboFits or inputs.turbo
+
     return inputs
+end
+
+-- The model's stock and full build, rounded as the sheet keeps its curve
+---@param inputs DynoInputs
+---@return DynoMarks? marks @ nil while Config.Settings.dyno.buildMarks is off
+local function getMarks(inputs)
+    if (not settings.buildMarks) then return nil end
+
+    local marks = DynoFormula.getMarks(inputs)
+
+    return {stock = math.floor(marks.stock * 10.0 + 0.5) / 10.0, full = math.floor(marks.full * 10.0 + 0.5) / 10.0}
 end
 
 ---@param data DynoRunCheckData
@@ -272,6 +287,7 @@ Z.callback.register("zyke_dyno:StartRun", function(plyId, dynoId, netId, payload
         startAt = GetGameTimer(),
         seed = math.random(1, 2147483646),
         inputs = inputs,
+        marks = getMarks(inputs),
         compare = compare,
     }
 

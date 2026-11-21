@@ -94,6 +94,9 @@ return {
     ["nui:engineSpeed"] = "Régime moteur",
     ["nui:maxPower"] = "Puissance max.",
     ["nui:maxTorque"] = "Couple max.",
+    ["nui:stock"] = "Origine",
+    ["nui:fullBuild"] = "Prépa complète",
+    ["nui:ofFullBuild"] = "De la prépa complète",
     ["nui:footnote"] = "Valeurs à la roue mesurées sur les rouleaux. Valeur moteur estimée avec %s de pertes de transmission.",
 
     ["sheet:line"] = "%s %s et %s %s à la roue, %s %s au moteur, %s",

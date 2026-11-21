@@ -94,6 +94,9 @@ return {
     ["nui:engineSpeed"] = "سرعة المحرك",
     ["nui:maxPower"] = "أقصى قدرة",
     ["nui:maxTorque"] = "أقصى عزم",
+    ["nui:stock"] = "أصلي",
+    ["nui:fullBuild"] = "تعديل كامل",
+    ["nui:ofFullBuild"] = "من التعديل الكامل",
     ["nui:footnote"] = "قيم العجلات مقاسة على البكرات. قيمة المحرك مقدّرة بفقد %s في ناقل الحركة.",
 
     ["sheet:line"] = "%s %s و%s %s على العجلات، %s %s في المحرك، %s",

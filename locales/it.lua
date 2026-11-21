@@ -94,6 +94,9 @@ return {
     ["nui:engineSpeed"] = "Regime motore",
     ["nui:maxPower"] = "Potenza max",
     ["nui:maxTorque"] = "Coppia max",
+    ["nui:stock"] = "Di serie",
+    ["nui:fullBuild"] = "Elaborazione completa",
+    ["nui:ofFullBuild"] = "Dell'elaborazione completa",
     ["nui:footnote"] = "Valori alla ruota misurati sui rulli. Valore al motore stimato con il %s di perdite di trasmissione.",
 
     ["sheet:line"] = "%s %s e %s %s alla ruota, %s %s al motore, %s",

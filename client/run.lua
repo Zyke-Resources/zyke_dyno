@@ -170,7 +170,7 @@ local function getRunMessage(dynoId, playback)
         label = run.label,
         plate = run.plate,
         drive = run.inputs.drive,
-        curve = {startRpm = playback.curve.startRpm, redline = playback.curve.redline, power = playback.curve.power, torque = playback.curve.torque},
+        curve = {startRpm = playback.curve.startRpm, redline = playback.curve.redline, power = playback.curve.power, torque = playback.curve.torque, marks = run.marks},
         compare = run.compare,
         units = settings.units,
     }

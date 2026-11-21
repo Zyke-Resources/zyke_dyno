@@ -1,9 +1,10 @@
 -- The open formula behind every number on the dyno. Engine hp is scale * fInitialDriveForce * fMass^1.5 *
 -- (fInitialDriveMaxFlatVel / 100)^4, times the class, model, engine upgrade, turbo, torque multiplier and other
 -- resources' factors, see getPower; the wheels get it less the drivetrain loss of the wheels that drive, or of
--- the vehicle's class where it has its own, as a motorcycle's chain does. It is plain maths on the inputs the
--- driver's client reads from the vehicle, so the server and every client watching work out the same curve from
--- the same inputs and seed
+-- the vehicle's class where it has its own, as a motorcycle's chain does. The stock and full build marks are the
+-- handling the model spawns with through getPower again, with the upgrades a customs shop leaves, see getMarks. It is
+-- plain maths on the inputs the driver's client reads from the vehicle, so the server and every client watching
+-- work out the same curve from the same inputs and seed
 DynoFormula = {}
 
 local settings = Config.Settings.dyno
@@ -40,6 +41,11 @@ local engineModifierPerPercent = 5.0
 ---@field turbo boolean
 ---@field cheat number @ GetVehicleCheatPowerIncrease, which SetVehicleEngineTorqueMultiplier sets
 ---@field extra number @ Every RegisterPowerModifier multiplied together
+---@field stockForce number @ fInitialDriveForce as the model spawns, without damage and tunes, for the marks
+---@field stockMass number
+---@field stockTopSpeed number
+---@field topEngineModifier number @ The stat of the best engine mod the model takes, 0 when it takes none
+---@field turboFits boolean @ The model takes a turbo, as every model with a mod kit does
 ---@field wheelRadius number @ A driven wheel's
 ---@field frontRadius number
 ---@field wheelbase number
@@ -55,6 +61,11 @@ local engineModifierPerPercent = 5.0
 ---@field powerRpm number
 ---@field torqueRpm number
 ---@field loss number
+
+-- The model's peak wheel power stock and fully upgraded, which a run is measured against
+---@class DynoMarks
+---@field stock number @ Wheel kW as the model spawns, without upgrades
+---@field full number @ Wheel kW with its best engine mod and a turbo on that
 
 ---@class DynoPowerBreakdown
 ---@field base number @ hp from the handling alone
@@ -106,6 +117,46 @@ function DynoFormula.getPower(inputs)
     breakdown.engineKw = base * breakdown.class * breakdown.model * breakdown.engine * breakdown.turbo * breakdown.cheat * breakdown.extra * kwPerHp
 
     return breakdown
+end
+
+-- Share of the engine's power lost before the rollers: the vehicle's class's own, else that of the wheels that drive
+---@param inputs DynoInputs
+---@return number loss
+function DynoFormula.getLoss(inputs)
+    local loss = settings.drivetrainLoss
+
+    return loss.classes[inputs.class] or loss[inputs.drive] or 0.0
+end
+
+-- The inputs on the model's stock handling with these upgrades only, without the torque multiplier and other
+-- resources' factors
+---@param inputs DynoInputs
+---@param engineModifier number
+---@param turbo boolean
+---@return DynoInputs build
+local function getBuild(inputs, engineModifier, turbo)
+    local build = {}
+
+    for field, value in pairs(inputs) do
+        build[field] = value
+    end
+
+    build.force, build.mass, build.topSpeed = inputs.stockForce, inputs.stockMass, inputs.stockTopSpeed
+    build.engineModifier, build.turbo, build.cheat, build.extra = engineModifier, turbo, 1.0, 1.0
+
+    return build
+end
+
+-- The stock and full build at the wheels. A curve peaks at its engine power less the loss, so these are what the
+-- model's run would read built that way
+---@param inputs DynoInputs
+---@return DynoMarks marks
+function DynoFormula.getMarks(inputs)
+    local keep = 1.0 - DynoFormula.getLoss(inputs)
+    local stock = DynoFormula.getPower(getBuild(inputs, 0, false)).engineKw
+    local full = DynoFormula.getPower(getBuild(inputs, inputs.topEngineModifier, inputs.turboFits)).engineKw
+
+    return {stock = stock * keep, full = full * keep}
 end
 
 ---@param inputs DynoInputs
@@ -177,7 +228,7 @@ function DynoFormula.getCurve(inputs, seed)
     local shape = getTorqueShape(inputs)
     local random = getRandom(seed)
     local phaseA, phaseB = random() * math.pi * 2.0, random() * math.pi * 2.0
-    local loss = settings.drivetrainLoss.classes[inputs.class] or settings.drivetrainLoss[inputs.drive] or 0.0
+    local loss = DynoFormula.getLoss(inputs)
     local raw, peak = {}, 0.0
 
     for i = 1, pointCount do

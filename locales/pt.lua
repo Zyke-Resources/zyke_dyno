@@ -94,6 +94,9 @@ return {
     ["nui:engineSpeed"] = "Rotação do motor",
     ["nui:maxPower"] = "Potência máx.",
     ["nui:maxTorque"] = "Torque máx.",
+    ["nui:stock"] = "De série",
+    ["nui:fullBuild"] = "Preparação completa",
+    ["nui:ofFullBuild"] = "Da preparação completa",
     ["nui:footnote"] = "Valores na roda medidos nos rolos. Valor do motor estimado com %s de perda na transmissão.",
 
     ["sheet:line"] = "%s %s e %s %s na roda, %s %s no motor, %s",

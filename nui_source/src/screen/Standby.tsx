@@ -5,6 +5,7 @@ import type { Labels, Sheet, Units } from "../types";
 import Header from "./Header";
 import Legend from "./Legend";
 import Readout from "./Readout";
+import ShareReadout from "./ShareReadout";
 import styles from "./Screen.module.css";
 
 interface StandbyProps {
@@ -41,6 +42,7 @@ const Standby = ({ last, labels, units }: StandbyProps) => {
                     <Readout label={labels.peakTorque} value={formatNumber(toTorque(last.wheelNm, units.torque))} unit={labels[units.torque]} tone="torque" />
                     <span className={styles.note}>{at(last.torqueRpm)}</span>
                     <Readout size="small" label={labels.engine} value={formatNumber(toPower(last.engineKw, units.power))} unit={labels[units.power]} />
+                    <ShareReadout wheelKw={last.wheelKw} marks={last.curve.marks} label={labels.ofFullBuild} />
                     <Legend compare={last.compare} labels={labels} />
                 </div>
             </div>

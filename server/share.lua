@@ -43,6 +43,9 @@ local function describeItem(sheet)
         {"nui:drivetrain", sheet.drive},
         {"nui:date", os.date("%Y-%m-%d %H:%M", sheet.date)},
     }
+    local share = DynoResults.getShare(sheet)
+    if (share) then table.insert(fields, 6, {"nui:ofFullBuild", ("%.0f%%"):format(share)}) end
+
     local lines = {}
 
     for i = 1, #fields do

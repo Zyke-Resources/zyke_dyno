@@ -94,6 +94,9 @@ return {
     ["nui:engineSpeed"] = "Motortoerental",
     ["nui:maxPower"] = "Max. vermogen",
     ["nui:maxTorque"] = "Max. koppel",
+    ["nui:stock"] = "Standaard",
+    ["nui:fullBuild"] = "Volledig opgevoerd",
+    ["nui:ofFullBuild"] = "Van volledig opgevoerd",
     ["nui:footnote"] = "Wielwaarden gemeten op de rollen. Motorwaarde geschat met %s aandrijflijnverlies.",
 
     ["sheet:line"] = "%s %s en %s %s aan de wielen, %s %s aan de motor, %s",

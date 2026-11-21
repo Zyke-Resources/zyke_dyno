@@ -94,6 +94,9 @@ return {
     ["nui:engineSpeed"] = "エンジン回転数",
     ["nui:maxPower"] = "最大出力",
     ["nui:maxTorque"] = "最大トルク",
+    ["nui:stock"] = "ノーマル",
+    ["nui:fullBuild"] = "フルチューン",
+    ["nui:ofFullBuild"] = "フルチューン比",
     ["nui:footnote"] = "ホイール値はローラーで計測。エンジン値は駆動損失 %s で推定。",
 
     ["sheet:line"] = "駆動輪 %s %s・%s %s、エンジン %s %s、%s",

@@ -94,6 +94,9 @@ return {
     ["nui:engineSpeed"] = "Turația motorului",
     ["nui:maxPower"] = "Putere max.",
     ["nui:maxTorque"] = "Cuplu max.",
+    ["nui:stock"] = "De serie",
+    ["nui:fullBuild"] = "Tuning complet",
+    ["nui:ofFullBuild"] = "Din tuningul complet",
     ["nui:footnote"] = "Valorile la roți sunt măsurate pe role. Valoarea motorului este estimată cu %s pierderi în transmisie.",
 
     ["sheet:line"] = "%s %s și %s %s la roți, %s %s la motor, %s",

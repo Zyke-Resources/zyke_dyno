@@ -94,6 +94,9 @@ return {
     ["nui:engineSpeed"] = "Variklio sūkiai",
     ["nui:maxPower"] = "Didž. galia",
     ["nui:maxTorque"] = "Didž. sukimo momentas",
+    ["nui:stock"] = "Gamyklinis",
+    ["nui:fullBuild"] = "Pilnas tiuningas",
+    ["nui:ofFullBuild"] = "Pilno tiuningo dalis",
     ["nui:footnote"] = "Ratų vertės išmatuotos ant volų. Variklio vertė įvertinta su %s transmisijos nuostoliu.",
 
     ["sheet:line"] = "%s %s ir %s %s ant ratų, %s %s variklyje, %s",

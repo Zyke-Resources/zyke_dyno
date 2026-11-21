@@ -94,6 +94,9 @@ return {
     ["nui:engineSpeed"] = "Motorvarvtal",
     ["nui:maxPower"] = "Max effekt",
     ["nui:maxTorque"] = "Max vridmoment",
+    ["nui:stock"] = "Standard",
+    ["nui:fullBuild"] = "Fullt uppgraderad",
+    ["nui:ofFullBuild"] = "Av fullt uppgraderad",
     ["nui:footnote"] = "Hjulvärden uppmätta vid rullarna. Motorvärdet uppskattat med %s drivlineförlust.",
 
     ["sheet:line"] = "%s %s och %s %s vid hjulen, %s %s vid motorn, %s",

@@ -1,4 +1,5 @@
 import { formatNumber } from "../graph/live";
+import { getShare, isOverFull } from "../graph/marks";
 import { toSpeed } from "../graph/units";
 import type { Labels, Sheet, Units } from "../types";
 import { formatDate, formatPower, formatTorque } from "./print";
@@ -13,6 +14,7 @@ interface PrintHeaderProps {
 // The top of the page: what was run and when, then the peaks in a printed table
 const PrintHeader = ({ sheet, units, labels }: PrintHeaderProps) => {
     const at = (rpm: number) => `@ ${formatNumber(rpm)} ${labels.rpm}`;
+    const share = getShare(sheet.wheelKw, sheet.curve.marks);
     const gain = sheet.gain ? `${sheet.gain.wheelKw >= 0 ? "+" : "-"}${formatPower(Math.abs(sheet.gain.wheelKw), units, labels)}` : labels.noGain;
     const details: [string | undefined, string][] = [
         [labels.vehicle, sheet.label],
@@ -48,6 +50,7 @@ const PrintHeader = ({ sheet, units, labels }: PrintHeaderProps) => {
                         <th>{`${labels.maxTorque} · ${labels.wheel}`}</th>
                         <th>{labels.engine}</th>
                         <th>{labels.gain}</th>
+                        {share !== undefined && <th>{labels.ofFullBuild}</th>}
                     </tr>
                 </thead>
                 <tbody>
@@ -56,6 +59,7 @@ const PrintHeader = ({ sheet, units, labels }: PrintHeaderProps) => {
                         <td><b>{formatTorque(sheet.wheelNm, units, labels)}</b> {at(sheet.torqueRpm)}</td>
                         <td><b>{formatPower(sheet.engineKw, units, labels)}</b></td>
                         <td><b>{gain}</b></td>
+                        {share !== undefined && <td><b className={isOverFull(share) ? styles.over : undefined}>{`${formatNumber(share)}%`}</b></td>}
                     </tr>
                 </tbody>
             </table>

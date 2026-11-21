@@ -1,5 +1,6 @@
 // A result sheet with the same numbers as the one the driver gets in game: the peaks at the wheels with the rpm they
-// peak at, the engine's power and the drivetrain loss, the drivetrain, and the gain over the car's last run
+// peak at, the engine's power and the drivetrain loss, the drivetrain, the gain over the car's last run and the share
+// of the model's full build
 import { drawGraph, curvePoints } from "./graph.js";
 import { t, el, whole, speedText, powerText, torqueText, atRpm, formatDate } from "./page.js";
 
@@ -22,6 +23,16 @@ function gainStat(sheet) {
     const sign = sheet.gain.wheelKw >= 0 ? "+" : "-";
 
     return stat(t("nui:gain"), `${sign}${powerText(Math.abs(sheet.gain.wheelKw))}`, null, sheet.gain.wheelKw < 0 ? "loss" : "gain");
+}
+
+// How much of its full build the car makes. Runs saved before the stock and full build marks have none
+function shareStat(sheet) {
+    const full = sheet.curve?.marks?.full;
+    if (!full) return null;
+
+    const share = (sheet.wheelKw / full) * 100;
+
+    return stat(t("nui:ofFullBuild"), `${whole(share)}%`, null, Math.round(share) > 100 ? "gain" : "");
 }
 
 // actions are extra buttons under the title, such as every run of this car
@@ -48,7 +59,8 @@ export function renderSheet(container, sheet, actions = []) {
                 stat(`${t("nui:peakTorque")} · ${t("nui:wheel")}`, torqueText(sheet.wheelNm), atRpm(sheet.torqueRpm), "torque"),
                 stat(t("nui:engine"), powerText(sheet.engineKw), `${t("nui:loss")} ${whole((sheet.loss ?? 0) * 100)}%`),
                 stat(t("nui:drivetrain"), sheet.drive, drive && sheet.gear ? `${drive} · ${t("nui:gear")} ${sheet.gear}` : drive),
-                gainStat(sheet)
+                gainStat(sheet),
+                shareStat(sheet)
             ),
             graph,
             legend(sheet.compare)

@@ -24,6 +24,7 @@
 ---@field startAt integer @ The server's game timer when it started
 ---@field seed integer
 ---@field inputs DynoInputs
+---@field marks? DynoMarks @ Rounded to a tenth, nil while Config.Settings.dyno.buildMarks is off
 ---@field compare {previous?: DynoSheet, first?: DynoSheet}
 
 ---@class DynoSheet
@@ -44,7 +45,7 @@
 ---@field loss? number
 ---@field redlineSpeed? number @ Metres a second
 ---@field gear? integer
----@field curve {startRpm: number, redline: number, power: number[], torque: number[]}
+---@field curve {startRpm: number, redline: number, power: number[], torque: number[], marks?: DynoMarks} @ marks is nil on runs saved before them
 ---@field compare? {previous?: DynoSheet, first?: DynoSheet}
 ---@field gain? {wheelKw: number, wheelNm: number} @ Against the car's last run
 ---@field description? string @ What a printed sheet's item shows in the inventory

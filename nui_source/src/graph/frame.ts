@@ -1,12 +1,12 @@
-import type { Curve, Units } from "../types";
+import type { Curve, Marks, Units } from "../types";
 import type { Frame } from "./paths";
 import { niceCeiling, toPower, toTorque } from "./units";
 
-// The axes that hold every curve drawn: this run's and the ones it is laid over
-export const getFrame = (curves: Curve[], units: Units, width: number, height: number): Frame => {
+// The axes that hold every curve drawn, this run's and the ones it is laid over, and the full build's line
+export const getFrame = (curves: Curve[], units: Units, width: number, height: number, marks?: Marks): Frame => {
     let minRpm = Infinity;
     let maxRpm = 0;
-    let maxPower = 0;
+    let maxPower = marks ? toPower(marks.full, units.power) : 0;
     let maxTorque = 0;
 
     for (const curve of curves) {

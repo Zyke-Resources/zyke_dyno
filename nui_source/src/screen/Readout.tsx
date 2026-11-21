@@ -4,7 +4,7 @@ interface ReadoutProps {
     label: string;
     value: string;
     unit: string;
-    tone?: "power" | "torque";
+    tone?: "power" | "torque" | "over";
     size?: "large" | "small";
 }
 

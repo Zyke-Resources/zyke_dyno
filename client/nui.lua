@@ -7,7 +7,7 @@ DynoNui = {}
 function DynoNui.getLabels()
     local labels = {}
 
-    for _, key in ipairs({"nui:power", "nui:torque", "nui:wheel", "nui:engine", "nui:rpm", "nui:drivetrain", "nui:loss", "nui:gain", "nui:previous", "nui:first", "nui:thisRun", "nui:standby", "nui:standbyHint", "nui:lastRun", "nui:peakPower", "nui:peakTorque", "nui:redlineSpeed", "nui:sheetTitle", "nui:gear", "nui:at", "nui:noGain", "nui:speed", "nui:printTitle", "nui:vehicle", "nui:plate", "nui:date", "nui:run", "nui:engineSpeed", "nui:maxPower", "nui:maxTorque", "nui:footnote", "title:dyno", "unit:hp", "unit:ps", "unit:kw", "unit:nm", "unit:lbft", "unit:kmh", "unit:mph"}) do
+    for _, key in ipairs({"nui:power", "nui:torque", "nui:wheel", "nui:engine", "nui:rpm", "nui:drivetrain", "nui:loss", "nui:gain", "nui:previous", "nui:first", "nui:thisRun", "nui:standby", "nui:standbyHint", "nui:lastRun", "nui:peakPower", "nui:peakTorque", "nui:redlineSpeed", "nui:sheetTitle", "nui:gear", "nui:at", "nui:noGain", "nui:speed", "nui:printTitle", "nui:vehicle", "nui:plate", "nui:date", "nui:run", "nui:engineSpeed", "nui:maxPower", "nui:maxTorque", "nui:stock", "nui:fullBuild", "nui:ofFullBuild", "nui:footnote", "title:dyno", "unit:hp", "unit:ps", "unit:kw", "unit:nm", "unit:lbft", "unit:kmh", "unit:mph"}) do
         labels[key:gsub("^%a+:", "", 1)] = T(key)
     end
 

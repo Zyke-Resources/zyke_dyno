@@ -8,12 +8,20 @@ export interface Units {
     speed: SpeedUnit;
 }
 
-// A run's curve as shared/formula.lua works it out: wheel kW and Nm at points spread evenly from startRpm to redline
+// The model's peak wheel kW stock and fully built, see getMarks in shared/formula.lua
+export interface Marks {
+    stock: number;
+    full: number;
+}
+
+// A run's curve as shared/formula.lua works it out: wheel kW and Nm at points spread evenly from startRpm to redline.
+// Runs saved before the marks, or with them turned off, have none
 export interface Curve {
     startRpm: number;
     redline: number;
     power: number[];
     torque: number[];
+    marks?: Marks;
 }
 
 // A finished run, as server/results.lua builds it and the database keeps it

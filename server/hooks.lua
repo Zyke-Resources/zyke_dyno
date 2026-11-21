@@ -9,6 +9,6 @@ function OnDynoRunFinished(sheet)
         action = "RunFinished",
         handler = sheet.driver and Z.getIdentifier(sheet.driver) or "server",
         message = ("%s (%s): %s"):format(sheet.label, sheet.plate, DynoResults.describe(sheet)),
-        rawData = {dynoId = sheet.dynoId, plate = sheet.plate, model = sheet.model, wheelKw = sheet.wheelKw, wheelNm = sheet.wheelNm, engineKw = sheet.engineKw, gain = sheet.gain},
+        rawData = {dynoId = sheet.dynoId, plate = sheet.plate, model = sheet.model, wheelKw = sheet.wheelKw, wheelNm = sheet.wheelNm, engineKw = sheet.engineKw, gain = sheet.gain, marks = sheet.curve.marks},
     })
 end

@@ -74,3 +74,30 @@
     stroke: rgb(255, 255, 255);
     stroke-width: 2;
 }
+
+/* The model's stock and full build: thin and neutral so they read as references, not runs. The labels carry a halo
+   of the screen's colour, so they stay readable where a trace runs under them */
+.markStock,
+.markFull {
+    stroke-width: 1.5;
+}
+
+.markStock {
+    stroke: rgba(255, 255, 255, 0.4);
+}
+
+.markFull {
+    stroke: rgba(255, 255, 255, 0.75);
+}
+
+.markLabel {
+    fill: rgba(255, 255, 255, 0.85);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    paint-order: stroke;
+    stroke: rgb(17, 19, 21);
+    stroke-width: 6px;
+    stroke-linejoin: round;
+}

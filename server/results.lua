@@ -40,7 +40,7 @@ function DynoResults.build(dynoId, run)
         loss = curve.loss,
         redlineSpeed = DynoFormula.getRedlineSpeed(run.inputs),
         gear = DynoFormula.getGear(run.inputs),
-        curve = {startRpm = curve.startRpm, redline = curve.redline, power = roundAll(curve.power), torque = roundAll(curve.torque)},
+        curve = {startRpm = curve.startRpm, redline = curve.redline, power = roundAll(curve.power), torque = roundAll(curve.torque), marks = run.marks},
         compare = run.compare,
         gain = previous and {wheelKw = curve.wheelKw - previous.wheelKw, wheelNm = curve.wheelNm - previous.wheelNm} or nil,
     }
@@ -68,6 +68,16 @@ function DynoResults.describe(sheet)
         ("%.0f"):format(DynoFormula.toPowerUnit(sheet.engineKw)), T("unit:" .. units.power),
         sheet.drive,
     })
+end
+
+-- How much of its full build the car makes, over 100 with a tune beyond what a customs shop fits
+---@param sheet DynoSheet
+---@return number? share @ Percent, nil for a run saved before the marks or with them turned off
+function DynoResults.getShare(sheet)
+    local marks = sheet.curve and sheet.curve.marks
+    if (not marks or not marks.full or marks.full <= 0) then return nil end
+
+    return sheet.wheelKw / marks.full * 100.0
 end
 
 ---@param sheet DynoSheet

@@ -5,6 +5,7 @@ import type { Labels, ProgressPayload, RunPayload, Units } from "../types";
 import Header from "./Header";
 import Legend from "./Legend";
 import Readout from "./Readout";
+import ShareReadout from "./ShareReadout";
 import styles from "./Screen.module.css";
 
 interface LiveScreenProps {
@@ -37,6 +38,7 @@ const LiveScreen = ({ run, progress, labels, units }: LiveScreenProps) => {
                         <Readout size="small" label={labels.peakTorque} value={drawing ? formatNumber(toTorque(live.peakTorque, units.torque)) : "-"} unit={labels[units.torque]} tone="torque" />
                         <Readout size="small" label={labels.speed} value={formatNumber(progress?.speed ?? 0)} unit={labels[units.speed]} />
                         <Readout size="small" label={labels.gear} value={String(progress?.gear ?? "-")} unit="" />
+                        <ShareReadout wheelKw={drawing ? live.peakPower : null} marks={run.curve.marks} label={labels.ofFullBuild} />
                     </div>
                     <Legend compare={run.compare} labels={labels} />
                 </div>

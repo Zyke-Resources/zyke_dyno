@@ -94,6 +94,9 @@ return {
     ["nui:engineSpeed"] = "发动机转速",
     ["nui:maxPower"] = "最大功率",
     ["nui:maxTorque"] = "最大扭矩",
+    ["nui:stock"] = "原厂",
+    ["nui:fullBuild"] = "满改",
+    ["nui:ofFullBuild"] = "满改占比",
     ["nui:footnote"] = "车轮数值在滚筒上测得。发动机数值按 %s 的传动损失估算。",
 
     ["sheet:line"] = "轮上 %s %s、%s %s，发动机端 %s %s，%s",

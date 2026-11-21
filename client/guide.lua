@@ -137,7 +137,7 @@ local function requestRun(dynoId, vehicle)
     if (not NetworkGetEntityIsNetworked(vehicle)) then Z.notify("reason:classNotAllowed") return end
 
     -- Read before the dyno counts as starting, so a power modifier that errors does not hold the start key off for good
-    local inputs = DynoInputs.read(vehicle)
+    local inputs = DynoInputs.read(vehicle, true)
 
     startingDynoId = dynoId
 

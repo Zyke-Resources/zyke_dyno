@@ -94,6 +94,9 @@ return {
     ["nui:engineSpeed"] = "Otáčky motoru",
     ["nui:maxPower"] = "Max. výkon",
     ["nui:maxTorque"] = "Max. točivý moment",
+    ["nui:stock"] = "Sériový",
+    ["nui:fullBuild"] = "Plný tuning",
+    ["nui:ofFullBuild"] = "Z plného tuningu",
     ["nui:footnote"] = "Hodnoty na kolech změřené na válcích. Hodnota motoru odhadnutá se ztrátou převodu %s.",
 
     ["sheet:line"] = "%s %s a %s %s na kolech, %s %s na motoru, %s",

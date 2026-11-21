@@ -94,6 +94,9 @@ return {
     ["nui:engineSpeed"] = "Motor devri",
     ["nui:maxPower"] = "Maks. güç",
     ["nui:maxTorque"] = "Maks. tork",
+    ["nui:stock"] = "Stok",
+    ["nui:fullBuild"] = "Tam modifiye",
+    ["nui:ofFullBuild"] = "Tam modifiyeye oranı",
     ["nui:footnote"] = "Teker değerleri merdanelerde ölçüldü. Motor değeri %s aktarma kaybıyla tahmin edildi.",
 
     ["sheet:line"] = "Tekerde %s %s ve %s %s, motorda %s %s, %s",

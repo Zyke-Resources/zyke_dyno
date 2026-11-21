@@ -132,6 +132,11 @@
     color: rgb(245, 124, 0);
 }
 
+/* A car past its full build */
+.over {
+    color: rgb(76, 217, 100);
+}
+
 .note {
     margin-top: -6px;
     color: rgba(255, 255, 255, 0.5);

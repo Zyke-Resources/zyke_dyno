@@ -94,6 +94,9 @@ return {
     ["nui:engineSpeed"] = "Engine speed",
     ["nui:maxPower"] = "Max power",
     ["nui:maxTorque"] = "Max torque",
+    ["nui:stock"] = "Stock",
+    ["nui:fullBuild"] = "Full build",
+    ["nui:ofFullBuild"] = "Of full build",
     ["nui:footnote"] = "Wheel figures measured at the rollers. Engine figure estimated with a %s drivetrain loss.",
 
     ["sheet:line"] = "%s %s and %s %s at the wheels, %s %s at the engine, %s",
