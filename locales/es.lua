@@ -27,7 +27,6 @@ return {
     ["control:placeDone"] = "Listo",
 
     ["keymap:startRun"] = "Banco de potencia: iniciar prueba",
-    ["keymap:printSheet"] = "Banco de potencia: imprimir hoja",
     ["keymap:placeLine"] = "Colocar banco: alinear / colocar libre",
     ["keymap:placeScreen"] = "Colocar banco: lado de la pantalla",
     ["keymap:placeKind"] = "Colocar banco: coche / moto",

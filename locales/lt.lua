@@ -27,7 +27,6 @@ return {
     ["control:placeDone"] = "Baigta",
 
     ["keymap:startRun"] = "Galios stendas: pradėti matavimą",
-    ["keymap:printSheet"] = "Galios stendas: spausdinti ataskaitą",
     ["keymap:placeLine"] = "Stendo statymas: išlygiuoti / laisvai",
     ["keymap:placeScreen"] = "Stendo statymas: ekrano pusė",
     ["keymap:placeKind"] = "Stendo statymas: automobilis / motociklas",

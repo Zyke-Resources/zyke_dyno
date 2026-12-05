@@ -27,7 +27,6 @@ return {
     ["control:placeDone"] = "Fertig",
 
     ["keymap:startRun"] = "Prüfstand: Messung starten",
-    ["keymap:printSheet"] = "Prüfstand: Protokoll drucken",
     ["keymap:placeLine"] = "Prüfstand platzieren: ausrichten / frei platzieren",
     ["keymap:placeScreen"] = "Prüfstand platzieren: Bildschirmseite",
     ["keymap:placeKind"] = "Prüfstand platzieren: Auto / Motorrad",

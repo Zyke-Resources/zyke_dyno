@@ -27,7 +27,6 @@ return {
     ["control:placeDone"] = "完了",
 
     ["keymap:startRun"] = "シャシーダイナモ：測定開始",
-    ["keymap:printSheet"] = "シャシーダイナモ：シートを印刷",
     ["keymap:placeLine"] = "ダイナモ設置：整列 / 自由に配置",
     ["keymap:placeScreen"] = "ダイナモ設置：画面の位置",
     ["keymap:placeKind"] = "ダイナモ設置：車 / バイク",

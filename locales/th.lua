@@ -27,7 +27,6 @@ return {
     ["control:placeDone"] = "เสร็จ",
 
     ["keymap:startRun"] = "ไดโน: เริ่มวัดแรงม้า",
-    ["keymap:printSheet"] = "ไดโน: พิมพ์ใบผล",
     ["keymap:placeLine"] = "วางไดโน: จัดแนว / วางอิสระ",
     ["keymap:placeScreen"] = "วางไดโน: ด้านของจอ",
     ["keymap:placeKind"] = "วางไดโน: รถยนต์ / มอเตอร์ไซค์",

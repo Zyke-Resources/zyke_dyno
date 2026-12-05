@@ -27,7 +27,6 @@ return {
     ["control:placeDone"] = "Klar",
 
     ["keymap:startRun"] = "Dyno: starta körning",
-    ["keymap:printSheet"] = "Dyno: skriv ut bladet",
     ["keymap:placeLine"] = "Placera dyno: rikta in / placera fritt",
     ["keymap:placeScreen"] = "Placera dyno: skärmens sida",
     ["keymap:placeKind"] = "Placera dyno: bil / MC",

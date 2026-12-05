@@ -27,7 +27,6 @@ return {
     ["control:placeDone"] = "Gotowe",
 
     ["keymap:startRun"] = "Hamownia: rozpocznij pomiar",
-    ["keymap:printSheet"] = "Hamownia: wydrukuj wynik",
     ["keymap:placeLine"] = "Stawianie hamowni: wyrównaj / swobodnie",
     ["keymap:placeScreen"] = "Stawianie hamowni: strona ekranu",
     ["keymap:placeKind"] = "Stawianie hamowni: samochód / motocykl",

@@ -27,7 +27,6 @@ return {
     ["control:placeDone"] = "تم",
 
     ["keymap:startRun"] = "الداينو: بدء القياس",
-    ["keymap:printSheet"] = "الداينو: طباعة التقرير",
     ["keymap:placeLine"] = "وضع داينو: محاذاة / وضع حر",
     ["keymap:placeScreen"] = "وضع داينو: جهة الشاشة",
     ["keymap:placeKind"] = "وضع داينو: سيارة / دراجة نارية",

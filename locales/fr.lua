@@ -27,7 +27,6 @@ return {
     ["control:placeDone"] = "Terminé",
 
     ["keymap:startRun"] = "Banc de puissance : lancer le passage",
-    ["keymap:printSheet"] = "Banc de puissance : imprimer le relevé",
     ["keymap:placeLine"] = "Placer un banc : aligner / placement libre",
     ["keymap:placeScreen"] = "Placer un banc : côté de l'écran",
     ["keymap:placeKind"] = "Placer un banc : voiture / moto",

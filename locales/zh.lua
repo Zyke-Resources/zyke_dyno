@@ -27,7 +27,6 @@ return {
     ["control:placeDone"] = "完成",
 
     ["keymap:startRun"] = "底盘测功机：开始测试",
-    ["keymap:printSheet"] = "底盘测功机：打印报告",
     ["keymap:placeLine"] = "放置测功机：对齐 / 自由放置",
     ["keymap:placeScreen"] = "放置测功机：屏幕位置",
     ["keymap:placeKind"] = "放置测功机：汽车 / 摩托车",

@@ -27,7 +27,6 @@ return {
     ["control:placeDone"] = "Gata",
 
     ["keymap:startRun"] = "Stand dinamometric: pornește măsurarea",
-    ["keymap:printSheet"] = "Stand dinamometric: tipărește raportul",
     ["keymap:placeLine"] = "Pune un stand: aliniază / liber",
     ["keymap:placeScreen"] = "Pune un stand: partea ecranului",
     ["keymap:placeKind"] = "Pune un stand: mașină / motocicletă",

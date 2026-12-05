@@ -27,7 +27,6 @@ return {
     ["control:placeDone"] = "Hotovo",
 
     ["keymap:startRun"] = "Dynamometr: spustit měření",
-    ["keymap:printSheet"] = "Dynamometr: vytisknout protokol",
     ["keymap:placeLine"] = "Stavění dynamometru: zarovnat / volně",
     ["keymap:placeScreen"] = "Stavění dynamometru: strana obrazovky",
     ["keymap:placeKind"] = "Stavění dynamometru: auto / motocykl",

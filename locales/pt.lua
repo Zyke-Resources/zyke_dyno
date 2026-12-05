@@ -27,7 +27,6 @@ return {
     ["control:placeDone"] = "Pronto",
 
     ["keymap:startRun"] = "Dinamômetro: iniciar puxada",
-    ["keymap:printSheet"] = "Dinamômetro: imprimir laudo",
     ["keymap:placeLine"] = "Colocar dinamômetro: alinhar / colocar livre",
     ["keymap:placeScreen"] = "Colocar dinamômetro: lado da tela",
     ["keymap:placeKind"] = "Colocar dinamômetro: carro / moto",

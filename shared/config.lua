@@ -10,8 +10,6 @@ Config.Settings = {
         -- stop a run or close a sheet, are the game's own controls
         keys = {
             startRun = "E",
-            -- At a dyno's screen, while interaction below is "point"
-            printSheet = "E",
             -- The placing tool, see admin below
             placeLine = "C",
             placeScreen = "Q",
@@ -96,7 +94,8 @@ Config.Settings = {
         -- its left. The item has to exist in your inventory; using it shows the sheet
         printout = {enabled = true, item = "dyno_sheet"},
         -- How players print at the screen:
-        -- "point" marks it with a zyke_lib interest point and its key
+        -- "point" marks it, through zyke_lib's interaction points or sleepless_interact when the server runs it, and
+        -- is used with zyke_lib's interactKey
         -- "target" lists it in the target menu instead, needs ox_target or qb-target and falls back to points without one
         interaction = "point",
         -- The screen on its pillar beside a dyno: its model, the metres its origin stands off the floor and the

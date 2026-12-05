@@ -27,7 +27,6 @@ return {
     ["control:placeDone"] = "Klaar",
 
     ["keymap:startRun"] = "Rollenbank: meting starten",
-    ["keymap:printSheet"] = "Rollenbank: rapport printen",
     ["keymap:placeLine"] = "Rollenbank plaatsen: uitlijnen / vrij plaatsen",
     ["keymap:placeScreen"] = "Rollenbank plaatsen: kant van het scherm",
     ["keymap:placeKind"] = "Rollenbank plaatsen: auto / motor",

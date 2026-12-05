@@ -27,7 +27,6 @@ return {
     ["control:placeDone"] = "Done",
 
     ["keymap:startRun"] = "Dyno: start a run",
-    ["keymap:printSheet"] = "Dyno: print the result sheet",
     ["keymap:placeLine"] = "Dyno placing: line up / place freely",
     ["keymap:placeScreen"] = "Dyno placing: screen side",
     ["keymap:placeKind"] = "Dyno placing: car / bike dyno",

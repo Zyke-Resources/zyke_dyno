@@ -27,7 +27,6 @@ return {
     ["control:placeDone"] = "Bitti",
 
     ["keymap:startRun"] = "Dyno: ölçümü başlat",
-    ["keymap:printSheet"] = "Dyno: raporu yazdır",
     ["keymap:placeLine"] = "Dyno yerleştir: hizala / serbest yerleştir",
     ["keymap:placeScreen"] = "Dyno yerleştir: ekranın tarafı",
     ["keymap:placeKind"] = "Dyno yerleştir: otomobil / motosiklet",

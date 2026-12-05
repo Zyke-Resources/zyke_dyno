@@ -27,7 +27,6 @@ return {
     ["control:placeDone"] = "Fatto",
 
     ["keymap:startRun"] = "Banco prova: avvia la prova",
-    ["keymap:printSheet"] = "Banco prova: stampa la scheda",
     ["keymap:placeLine"] = "Posiziona banco: allinea / posizione libera",
     ["keymap:placeScreen"] = "Posiziona banco: lato dello schermo",
     ["keymap:placeKind"] = "Posiziona banco: auto / moto",
